@@ -1,0 +1,192 @@
+/* chat-view.css */
+
+ :root {
+    --btn-bg: var(--primary-color);
+    --btn-border: var(--primary-color);
+    --btn-text: #e6edf3;
+    --btn-caret: #9ca3af;
+    --btn-radius: 10px;
+    --btn-font-size: 16px;
+    --btn-padding-y: 8px;
+    --btn-padding-x: 12px;
+    --btn-gap: 6px;
+  }
+
+.main-screen {
+    height:100%;     
+
+    /* overflow-y: auto; */
+}
+
+
+.chat {
+  position: relative; /* important so absolute child anchors to it */
+  max-width: 784px;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  /* background-color: yellow; */
+  padding-top: 70px;
+  
+  
+}
+
+.chat.active {
+  border: 3px solid red;
+}
+
+.chat-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* SCROLL BAR ***********************************************************/
+.overflow-y-auto {
+  height: 100%;        /* fill parent container */
+  overflow-y: auto;    /* enable scrolling */
+  padding-top: 0;      /* optional, only if you need space */
+  padding-bottom: 0;   /* optional, only if you need space */
+}
+
+/* Width of scrollbar */
+.overflow-y-auto::-webkit-scrollbar {
+    width: 8px; /* width of vertical scrollbar */
+}
+
+/* Track (background behind the thumb) */
+.overflow-y-auto::-webkit-scrollbar-track {
+    background-color: #222; /* dark color for track */
+    border-radius: 6px;
+
+}
+
+/* Thumb (the draggable part) */
+.overflow-y-auto::-webkit-scrollbar-thumb {
+    background-color: #555; /* color of thumb */
+    border-radius: 6px;
+
+   /* Optional: shrink slightly so padding works */
+    min-height: 5px; 
+}
+
+/* Optional: hover effect on thumb */
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background-color: #888;
+}
+/* SCROLL BAR ***********************************************************/
+
+/* CHAT HEADER ***********************************************************/
+ .chat-header {
+  position: fixed;
+  
+  top: 0;
+  left: 56px;
+  right: 0;
+  height: 60px;
+  padding: 0 20px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* optional: move button to right */
+  box-sizing: border-box;
+  z-index: 10;
+  background-color: var(--primary-color);
+}
+
+.model-btn {
+    position: absolute;
+    left: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--btn-gap);
+    padding: var(--btn-padding-y) var(--btn-padding-x);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--btn-font-size);
+    font-weight: 500;
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    border-radius: var(--primary-colors);
+    cursor: pointer;
+    user-select: none;
+    line-height: 1;
+    height: 36px;
+  }
+.model-btn:hover {
+    transform: scale(1.1);
+    background-color: #333;
+    border-radius: 10px;
+}
+  /* make an arrowhead using borders */
+ .model-btn__caret {
+  position: relative;
+  top: 1px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--btn-text-color, black);
+  border-bottom: 2px solid var(--btn-text-color, black);
+  border-width: 1.5px;
+  transform: rotate(45deg);
+  transition: transform 160ms ease, border-color 160ms ease;
+  margin-left: 4px;
+}
+  
+
+  .model-btn[aria-expanded="true"] .model-btn__caret {
+    transform: rotate(-135deg);
+  }
+
+  .infinity-button {
+  position: relative; /* inside flex container */
+  left: -3px;
+  width: 35px;
+  height: 35px;
+  background-color: var(--primary-color);
+  /* background-image: url('../Images/floppy-disk.png'); */
+  background-size: 50% 50%; /* scale image */
+  background-repeat: no-repeat;
+  background-position: center;
+  /* display: flex; */
+  align-items: center;
+  justify-content: center;
+  border-radius: 25%;
+  cursor: pointer;
+  
+  
+}
+
+.infinity-button:hover {
+    transform: scale(1.1);
+    background-color: #888;
+    /* transition: transform 0.2s, background-color 0.2s; */
+}
+/* CHAT HEADER END ***********************************************************/
+
+
+/* CHAT FOOTER  ***********************************************************/
+.chat-footer {
+  position: fixed;
+  bottom: 0;
+  width: 784px;
+ justify-content: center; /* horizontal */
+  height: 60px;
+  display: flex;
+  align-items: flex-end;   /* stick to bottom */
+  /* background: var(--primary-color); */
+  background: green;
+  pointer-events: none; /* So only pill is clickable */
+}
+/* CHAT FOOTER END  ***********************************************************/
+
+
+.gpt-warning-text {
+    margin-right: 25px;
+    font: 1em sans-serif;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 12px;
+    padding-bottom: 6px;
+}
+
+
+
+

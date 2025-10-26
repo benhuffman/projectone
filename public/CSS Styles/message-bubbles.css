@@ -1,0 +1,21 @@
+ /* Message bubbles */
+  .messages { display:flex; flex-direction:column; gap:14px; max-width:900px; margin: 0 auto; }
+  .msg {
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .avatar {
+    width:36px; height:36px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; color:#fff;
+  }
+  .avatar.user { background:#10b981; }
+  .avatar.bot  { background:#0ea5e9; }
+  .bubble {
+    padding:12px 14px;
+    border-radius:12px;
+    max-width: 72%;
+    line-height:1.4;
+    font-size:14px;
+  }
+  .bubble.user { background: var(--bubble-color); color: var(--text-color); margin-left:auto;}
+  .bubble.bot  { color: var(--text-color); }

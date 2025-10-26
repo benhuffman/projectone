@@ -1,0 +1,158 @@
+.pill-container {
+  position: fixed;
+  width: 785px;
+  height: 55px;
+  bottom: 50%;
+  /* display: flex;
+  justify-content: space-between;
+  z-index: 800; */
+  /* background-color: blue; */
+  max-height: 450px;
+}
+
+.search-pill {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  padding: 1rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--secondary-color);
+}
+
+.add-container{
+  position: absolute;
+  margin-left: 12px;
+  display: flex;
+  align-items: center; /* vertically centers the textarea */
+  justify-content: center; /* optional */
+  /* background-color: black; */
+
+}
+
+.pill-add {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--secondary-color);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+  .text-container {
+  position: absolute;
+  width: 630px;
+  height: 55px;
+  margin-left: 35px;
+  display: flex;
+  align-items: center; /* vertically centers the textarea */
+  justify-content: flex-start; /* optional */
+  /* padding: 0;
+  margin: 0; */
+  /* box-sizing: border-box; */
+  z-index: 9999;
+  /* max-height: 450px; */
+  /* background-color: pink; */
+}
+
+.text-container textarea {
+  display: flex;
+  line-height: 1.4;
+  width: 100%;
+  /* padding: 0; */
+  /* margin: 0; */
+  border: none;
+  outline: none;
+  resize: none;
+  background: var(--secondary-color);
+  color: var(--text-color);
+  font: inherit;
+  max-height: 450px;
+}
+
+.text-area::placeholder {
+  color: var(--placeholder-color, rgba(255,255,255,0.6));
+  
+}
+
+.dictate-submit-btns {
+  position: absolute;
+  right: 0px;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.pill-dictate{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--secondary-color);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.pill-submit{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-color);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  opacity: 0.2;
+  cursor: default;
+}
+
+.pill-submit svg {
+  stroke: var(--btn-text, white);
+  width: 18px;
+  height: 18px;
+}
+
+
+
+.pill-add:hover {
+  background-color: #333;
+}
+
+.pill-dictate:hover {
+  background-color: #333;
+}
+
+
+
+
+
+/* REMOVE X IN INPUT BAR FOR DIFFERENT BROWSERS */
+/* Chrome, Edge, Safari */
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Firefox */
+.search-input[type="search"]::-moz-search-clear {
+  display: none;
+}
+/* SEARCH PILL ***********************************************************/

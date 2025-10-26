@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Revised-GPT</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../css styles/sidebar-view.css">
+<link rel="stylesheet" href="../css styles/chat-view.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css"/>
+<link rel="stylesheet" href="../css styles/search-pill.css"/>
+<link rel="stylesheet" href="../css styles/test.css"/>
+
+
+</head>
+<body>
+  <!-- <div class="app"> -->
+
+ <main class="app">
+
+         <!-- Collapsed sidebar -->
+  <aside class="sidebar-collapsed">
+      <img src="../Images/chatgpt-logo.png" style="width: 1.5rem; height: 1.5rem; margin-bottom: 25px; margin-top: 10px" class="ui">
+      <button id="openSidebarBtn" title="Open sidebar" data-target="sidebar-chats">
+        <!-- <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" width="20" height="20">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg> -->
+        <img src="Images/sidebar.png" style="width: 1.25rem; height: 1.25rem;" class="ui">
+      </button>
+
+      <button id="newChatBtn" title="New chat">
+        <img src="Images/new-chat.png" style="width: 1.1rem; height: 1.1rem;" class="ui">
+        <!-- <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" width="20" height="20">
+          <path stroke-linecap="round" d="M12 5v14M5 12h14"/>
+        </svg> -->
+      </button>
+
+      <button title="Search chats">
+        <img src="Images/search-icon.png" style="width: 1.2rem; height: 1.2rem;" class="ui">
+      </button>
+
+      <button title="Library">
+        <img src="Images/library.png" style="width: 1.2rem; height: 1.2rem;" class="ui">
+      </button>
+
+       <button title="Customize" data-target="sidebar-custom">
+         <img src="Images/brush.png" style="width: 1.25rem; height: 1.25rem;" class="ui">
+      </button>
+    </aside>
+
+  <!-- Full sidebar CHATS -->
+  <aside id="sidebar-chats" class="sidebar hidden">
+    <div class="sb-header">
+      
+      <!-- <div class="brand">Home</div> -->
+       <img src="Images/chatgpt-logo.png" style="margin-bottom: 2px; margin-left: 7px; color: white; width: 1.5rem; height: 1.5rem; border-radius: 25%;">
+      <div class="back-button" id="collapseSidebarBtn">
+       <img src="Images/sidebar.png" style="width: 1.25rem; height: 1.25rem; color: lightgray;">
+      </div>
+    </div>
+    
+    
+    <div id="main-function-buttons" style="margin-top: 8px; overflow:auto; padding-right:2px;">
+        <button id="main-function-buttons" class="btn">
+          <img src="Images/new-chat.png">
+          <div style="padding-left: 7px;">New chat</div>
+        </button>
+
+        <button id="main-function-buttons" class="btn">
+          <img src="Images/search-icon.png">
+          <div style="padding-left: 7px;">Search chats</div>
+        </button>
+
+        <button id="main-function-buttons" class="btn">
+          <img src="Images/library.png">
+          <div style="padding-left: 7px;">Library</div>
+        </button>
+
+        <button id="main-function-buttons" class="btn" data-target="sidebar-custom">
+          <img src="Images/brush.png" style="width: 1.25rem; height: 1.25rem;">
+          <div style="padding-left: 7px;">UI Customization</div>
+        </button>
+      </div>
+    
+    <div class="conversations">
+      <div class="conv-item">Example conversation 1</div>
+      <div class="conv-item">Example conversation 2</div>
+    </div>
+  </aside>
+
+  <!-- Full sidebar CUSTOMIZATION -->
+  <aside id="sidebar-custom" class="sidebar hidden">
+    <div class="sb-header">
+      <div class="reg-text">Customization</div>
+      <div class="back-button" id="collapseSidebarBtn">
+      <img src="Images/sidebar.png" style="width: 1.25rem; height: 1.25rem;">
+      </div>
+    </div>
+    
+<div class="gray-section">
+<div class="settings-text" style="color: white;">Advanced:</div>
+<div class="custom-row">
+    <div>
+      <div id="color-picker-primary" class="color-preview" title="Primary color"></div>
+    </div>
+    <div class="settings-text">Primary Color</div>
+  </div>
+
+<div class="custom-row">
+  <div>
+   <div id="color-picker-secondary" class="color-preview" title="Secondary color"></div>
+  </div>
+  <div class="settings-text">Secondary Color</div>
+</div>
+
+<div class="custom-row">
+  <div>
+    <div id="color-picker-text" class="color-preview" title="Text color"></div>
+  </div>
+  
+  <div class="settings-text">Text Color (Chat)</div>
+</div>
+
+<div class="custom-row">
+  <div id="grayPreview" class="preview-box"></div>
+
+  <div class="slider-column">
+    <div class="settings-text2">UI Color</div>
+    <input type="range" id="grayRange" min="0" max="100" value="100">
+  </div>
+</div>
+
+
+<div class="custom-row">
+  <div id="g" class="preview-box"></div>
+
+  <div class="slider-column">
+    <div class="settings-text2">Chat Window Width</div>
+    <input type="range" id="window-width" min="784" max="1200" value="784">
+  </div>
+</div>
+
+</div>
+  </aside>
+
+      <div class="overflow-y-auto" style="background:var(--primary-color)" role="main">
+          <div class="main-screen">
+
+          <!-- ******** CHAT HEADER  *************************************************************** -->
+          <div class="chat-header">
+            <button class="model-btn" aria-haspopup="true" aria-expanded="false" id="btn">
+              <img src="Images/gemini-logo.png" alt="Description" style="width: 60px; height: auto;" class="ui">
+              <!-- <div class="ui" style="margin-top: 9px; font-weight: 350; font-family: 'Poppins', sans-serif; font-size: 15px;">GPT</div> -->
+              <div class="model-btn__caret"></div>
+           </button>
+
+           <button id="save" class="btn">
+              <img src="Images/floppy-disk.png" style="width: 1.25rem; height: 1.25rem;" class="ui">
+          </button>
+          </div>
+          <!-- ******** CHAT HEADER END *************************************************************** -->
+
+          <!-- ******** MAIN CHAT SECTION ************************************************************************************************************************************ -->
+          <div class="chat" id="chat2">
+
+            <div class="chat-window" id="chatWindow">
+                <div class="messages" id="messages">
+                <!-- <div class="avatar bot">AI</div> -->
+                <!-- <div class="bubble bot" id="ai-bubble"></div> -->
+                </div>
+              
+            </div>
+            
+      
+              <!-- <div class="chat-footer"> -->
+                  <!-- <div class="gpt-warning-text">Gemini can make mistakes. Check important info.</div> -->
+              <!-- </div> -->
+              <!-- ******** USER INPUT BAR *************************************************************** -->
+              <div class="pill-container" id="pillContainer" aria-label="Search">
+                  <div class="search-pill" id="searchPill">
+
+                      <div class="add-container">
+                        <button class="pill-add" type="button">
+                          <div class="ui">+</div>
+                        </button>
+                      </div>
+
+                     <div class="text-container" id="kill">
+                      <textarea id="prompt" rows="1" placeholder="Ask anything..."></textarea>
+                    </div>
+
+                    <div class="dictate-submit-btns">
+                      <button class="pill-dictate" type="button">
+                      <img src="Images/microphone.png" style="width: 2rem; height: 2rem;" class="ui">
+                      </button>
+                        <button class="pill-submit" type="button" id="send">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ui">
+                            <line x1="12" y1="19" x2="12" y2="5" ></line>
+                            <polyline points="5 12 12 5 19 12"></polyline>
+                          </svg>
+                        </button>
+                    </div>
+
+                  </div></div>
+
+
+                  
+              
+
+              
+              
+              
+              <!--  -->
+              <!-- ******** USER INPUT BAR END *************************************************************** -->
+           
+          <!-- ******** MAIN CHAT SECTION END ************************************************************************************************************************************ -->
+      
+        </div>
+
+      </div>
+      </div>
+      <!-- ******** BEGINNING PROMPT TEXT FROM CHAT GPT  ***************************************** -->
+        <!-- <div class="messages" id="messages">
+          <div class="msg">
+            <div class="avatar bot">AI</div>
+            <div class="bubble bot">Hi — this is a demo of a chat UI. Type something below to start.</div>
+          </div>
+        </div> -->
+      <!-- ******** BEGINNING PROMPT TEXT FROM CHAT GPT  ***************************************** -->
+      
+      </main>
+  <script src="scripts/expand-chat.js"></script>
+ <script src="scripts/chat.js"></script>   
+ <script src="scripts/request.js"></script>   
+ <script src="scripts/grow-search-bar.js"></script>   
+ <script src="scripts/collapse-sidebar.js"></script>   
+
+
+<script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr"></script>
+<script src="scripts/color-picker.js"></script>
+</body>
+</html>
